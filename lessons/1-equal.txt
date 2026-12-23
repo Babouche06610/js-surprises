@@ -1,0 +1,41 @@
+# Comparing
+
+## [] == ![] is true
+`![]` is `false`. Then `==` turns both sides into numbers: an empty array becomes `""`, then `0`, and `false` is `0` too. **Do this:** always use `===`, which never converts.
+---
+console.log([] == ![]);
+console.log([] === ![]);
+
+## NaN is not equal to itself
+`NaN` means "this is not a number", and two failed calculations have no reason to be equal. **Do this:** use `Number.isNaN`.
+---
+console.log(NaN === NaN);
+console.log([NaN].indexOf(NaN), [NaN].includes(NaN));
+console.log(Number.isNaN("abc" * 2));
+
+## null is not 0, but it is >= 0
+`>=` turns `null` into `0`. `==` does not: `null` is only `==` to `undefined`. **Do this:** check for `null` first.
+---
+console.log(null == 0, null > 0, null >= 0);
+console.log(null == undefined);
+
+## 3 > 2 > 1 is false
+It is read from left to right: `3 > 2` is `true`, then `true > 1` compares `1 > 1`. **Do this:** write both comparisons.
+---
+console.log(3 > 2 > 1);
+console.log(3 > 2 && 2 > 1);
+
+## Two identical objects are not equal
+`===` asks "is it the same object?", not "does it look the same?". **Do this:** compare the values you care about.
+---
+const a = { id: 1 };
+const b = { id: 1 };
+console.log(a === b, a.id === b.id);
+console.log([1, 2] === [1, 2]);
+
+## Empty arrays are true
+Only `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` and `NaN` count as false. **Do this:** test the length.
+---
+const cart = [];
+if (cart) console.log("this runs");
+if (cart.length === 0) console.log("the cart is empty");

@@ -1,0 +1,69 @@
+# Arrays and objects
+
+## Sorting numbers gives nonsense
+`sort` compares as text by default, and `"10"` comes before `"9"`. **Do this:** give it a comparison. `sort` also changes the array; `toSorted` does not.
+---
+console.log([10, 9, 1, 100].sort());
+console.log([10, 9, 1, 100].sort((a, b) => a - b));
+
+const original = [3, 1, 2];
+console.log(original.toSorted((a, b) => a - b), original);
+
+## fill gives the same object everywhere
+`fill` puts one single array in the three boxes. **Do this:** use `Array.from`, which makes a new one each time.
+---
+const wrong = Array(3).fill([]);
+wrong[0].push("x");
+console.log(wrong);
+
+const right = Array.from({ length: 3 }, () => []);
+right[0].push("x");
+console.log(right);
+
+## Copying an object only copies the first level
+`{ ...user }` still shares what is inside. **Do this:** use `structuredClone` for a full copy.
+---
+const user = { name: "Ada", address: { city: "London" } };
+const copy = { ...user };
+copy.address.city = "Paris";
+console.log(user.address.city);
+
+const full = structuredClone(user);
+full.address.city = "Rome";
+console.log(user.address.city);
+
+## const does not freeze anything
+It only stops you from giving the name to something else. **Do this:** use `Object.freeze`, which works on the first level only.
+---
+const list = [1];
+list.push(2);
+console.log(list);
+
+const settings = Object.freeze({ volume: 5 });
+settings.volume = 11; // ignored, or an error in strict mode
+console.log(settings.volume);
+
+## Object keys change order
+Keys that look like whole numbers come first, sorted. The others keep the order you added them in. **Do this:** use a `Map` when the order matters.
+---
+const scores = { ada: 1, 10: 2, 2: 3 };
+console.log(Object.keys(scores));
+
+const map = new Map([["ada", 1], [10, 2], [2, 3]]);
+console.log([...map.keys()]);
+
+## Removing items while looping skips some
+After a removal everything slides by one, and the loop steps over the next item. **Do this:** build a new array with `filter`.
+---
+const numbers = [1, 2, 2, 3];
+numbers.forEach((n, i) => {
+  if (n === 2) numbers.splice(i, 1);
+});
+console.log(numbers);
+console.log([1, 2, 2, 3].filter((n) => n !== 2));
+
+## typeof null is "object"
+A mistake from the first version of JavaScript. Fixing it would break too many websites. **Do this:** compare with `null` directly.
+---
+console.log(typeof null, typeof [], typeof {});
+console.log(Array.isArray([]), null === null);

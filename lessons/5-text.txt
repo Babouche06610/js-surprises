@@ -1,0 +1,30 @@
+# Text
+
+## An emoji has a length of 2
+`length` counts pieces of 16 bits, not characters. **Do this:** use `Intl.Segmenter` to count what people see.
+---
+console.log("a".length, "😀".length, "👨‍👩‍👧".length);
+console.log([..."👨‍👩‍👧"].length);
+
+const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
+console.log([...segmenter.segment("👨‍👩‍👧")].length);
+
+## replace only changes the first one
+**Do this:** use `replaceAll`.
+---
+console.log("a-b-c".replace("-", "+"));
+console.log("a-b-c".replaceAll("-", "+"));
+
+## A regex that answers true, then false
+With the `g` flag, a regex remembers where it stopped and continues from there. **Do this:** drop the `g` when you use `test`.
+---
+const digits = /\d/g;
+console.log(digits.test("a1"), digits.test("a1"));
+
+const simple = /\d/;
+console.log(simple.test("a1"), simple.test("a1"));
+
+## You can write banana with nothing
+`+"a"` tries to turn the letter into a number and gives `NaN`. This one is useless, but now you can explain it.
+---
+console.log(("b" + "a" + +"a" + "a").toLowerCase());

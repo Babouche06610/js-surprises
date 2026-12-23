@@ -1,0 +1,42 @@
+# Numbers
+
+## 0.1 + 0.2 is not 0.3
+Numbers are stored in base 2, where 0.1 never ends, like 1/3 in base 10. Nearly every language does this. **Do this:** count money in cents, and compare decimals with a small margin.
+---
+console.log(0.1 + 0.2);
+console.log(0.1 + 0.2 === 0.3);
+console.log((10 + 20) / 100);
+console.log(Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON);
+
+## Big numbers lose their last digits
+Whole numbers are exact up to 9,007,199,254,740,991. Discord and database ids are often bigger. **Do this:** keep ids as text, or use `BigInt`.
+---
+console.log(9007199254740993);
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(9007199254740993n + 1n);
+
+## parseInt goes wrong inside map
+`map` also sends the position, and `parseInt` takes it for the number base. **Do this:** use `Number`.
+---
+console.log(["10", "10", "10"].map(parseInt));
+console.log(["10", "10", "10"].map(Number));
+
+## Math.max() is smaller than Math.min()
+With no argument, each one gives its starting point: the value any number would beat. **Do this:** handle the empty list yourself.
+---
+console.log(Math.max(), Math.min());
+const scores = [];
+console.log(scores.length ? Math.max(...scores) : "no score yet");
+
+## The number that becomes a text
+`+` joins as soon as one side is a text, while `-` always calculates. **Do this:** convert what comes from a form with `Number()`.
+---
+console.log("5" + 3, "5" - 3);
+console.log(1 + 2 + "3", "1" + 2 + 3);
+console.log(Number("5") + 3);
+
+## typeof NaN is "number"
+"Not a number" is one of the possible values of the number type. **Do this:** use `Number.isFinite` to check a result.
+---
+console.log(typeof NaN);
+console.log(Number.isFinite(NaN), Number.isFinite(12), Number.isFinite(1 / 0));

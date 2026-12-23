@@ -1,0 +1,93 @@
+# Functions and time
+
+## The loop that prints 3 three times
+`var` makes one variable for the whole loop, and it is already 3 when the functions run. **Do this:** use `let`, which makes a new one at each turn.
+---
+for (var i = 0; i < 3; i++) setTimeout(() => console.log("var", i));
+for (let j = 0; j < 3; j++) setTimeout(() => console.log("let", j));
+
+## setTimeout 0 is not immediate
+The current code always finishes first, then promises, then timers. **Do this:** never count on `setTimeout` to be on time.
+---
+setTimeout(() => console.log("3. timer"), 0);
+Promise.resolve().then(() => console.log("2. promise"));
+console.log("1. normal code");
+
+## this gets lost
+`this` depends on how a function is called, not on where it is written. **Do this:** pass an arrow function that makes the call.
+---
+const player = {
+  name: "Ada",
+  hello() {
+    return this?.name ?? "nobody";
+  },
+};
+const hello = player.hello;
+console.log(player.hello(), hello());
+
+const safe = () => player.hello();
+console.log(safe());
+
+## The return that returns nothing
+JavaScript adds a `;` after a `return` that is alone on its line. **Do this:** open the bracket on the same line.
+---
+function broken() {
+  return
+  { ok: true };
+}
+function fixed() {
+  return {
+    ok: true,
+  };
+}
+console.log(broken(), fixed());
+
+## await does nothing in forEach
+`forEach` does not wait for anybody. **Do this:** use `for...of`, or `Promise.all` to do everything at once.
+---
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function main() {
+  [1, 2].forEach(async (n) => {
+    await wait(10);
+    console.log("forEach", n);
+  });
+  console.log("forEach is already over");
+  await wait(50);
+
+  for (const n of [1, 2]) {
+    await wait(10);
+    console.log("for...of", n);
+  }
+  console.log("really over");
+}
+main();
+
+## A missing await hides the error
+Without `await`, `catch` only sees a promise that has not failed yet. **Do this:** write `await` in front of what can fail, inside the `try`.
+---
+const save = async () => {
+  throw new Error("disk full");
+};
+process.on("unhandledRejection", (e) => console.log("nobody caught:", e.message));
+
+async function main() {
+  try {
+    await save();
+  } catch (e) {
+    console.log("caught:", e.message);
+  }
+  try {
+    save();
+  } catch (e) {
+    console.log("never printed");
+  }
+}
+main();
+
+## Months start at 0
+In `new Date(year, month, day)`, 0 is January and 11 is December. Days start at 1. **Do this:** write dates as text, `"2026-12-25"`.
+---
+console.log(new Date(2026, 1, 1).toDateString());
+console.log(new Date(2026, 0, 31 + 1).toDateString()); // too many days: next month
+console.log(new Date("2026-12-25T12:00").getMonth());
